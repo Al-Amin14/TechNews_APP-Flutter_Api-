@@ -59,20 +59,18 @@ cd TechNews_APP-Flutter_Api-
 flutter pub get
 ```
 
-### Add your API key
+### Run with your API key
 
-Open `lib/utils/keys.dart` and set your key:
-
-```dart
-class Keys {
-  static String key = "YOUR_NEWSAPI_KEY";
-}
-```
-
-### Run
+The key is passed at build time, so it's never stored in the code:
 
 ```bash
-flutter run
+flutter run --dart-define=NEWS_API_KEY=your_newsapi_key
+```
+
+For a release build:
+
+```bash
+flutter build apk --dart-define=NEWS_API_KEY=your_newsapi_key
 ```
 
 > Note: NewsAPI's free plan only allows requests from `localhost` on the web, so run the app on Android or iOS.
